@@ -1,0 +1,498 @@
+
+/* CONFIGURACION GENERAL */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #081629;
+    color: #f3f6fc;
+    min-height: 100vh;
+}
+
+button {
+    cursor: pointer;
+    font-family: inherit;
+    border: none;
+}
+
+/* BARRA SUPERIOR */
+.barra-superior {
+    background: #10233d;
+    border-bottom: 1px solid #263b57;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.logo-icono {
+    margin-right: 8px;
+}
+
+.azul {
+    color: #56a8ed;
+}
+
+.etiqueta-offline {
+    color: #77d9ac;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+/* CONTENIDO */
+main {
+    max-width: 1150px;
+    width: 90%;
+    margin: 45px auto;
+}
+
+.pantalla {
+    display: none;
+}
+
+.pantalla.activa {
+    display: block;
+}
+
+/* BIENVENIDA */
+.bienvenida {
+    background: linear-gradient(120deg, #123c69, #176c93);
+    padding: 45px 35px;
+    border-radius: 22px;
+    margin-bottom: 40px;
+}
+
+.etiqueta {
+    display: inline-block;
+    color: #80c8ff;
+    background: #ffffff12;
+    padding: 8px 13px;
+    border-radius: 20px;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    font-weight: bold;
+    margin-bottom: 16px;
+}
+
+.bienvenida h1 {
+    font-size: clamp(27px, 5vw, 42px);
+    margin-bottom: 15px;
+}
+
+.bienvenida h1 span {
+    color: #8ad1ff;
+}
+
+.bienvenida p,
+.encabezado-seccion p {
+    color: #c7d9ed;
+    line-height: 1.7;
+}
+
+/* TITULOS */
+h2 {
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+.subtitulo,
+.resumen-niveles p {
+    color: #aebfd2;
+    margin-bottom: 25px;
+    line-height: 1.6;
+}
+
+.encabezado-seccion {
+    margin: 30px 0;
+}
+
+.encabezado-seccion h1 {
+    font-size: clamp(25px, 4vw, 35px);
+    margin-bottom: 12px;
+}
+
+/* TARJETAS */
+.tarjetas {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.tarjeta {
+    background: #122a46;
+    padding: 27px 23px;
+    border: 1px solid #29415e;
+    border-radius: 17px;
+    transition: 0.3s;
+}
+
+.tarjeta:hover {
+    transform: translateY(-5px);
+    border-color: #5ca9e8;
+    box-shadow: 0 12px 25px #0003;
+}
+
+.icono {
+    font-size: 39px;
+    margin-bottom: 20px;
+}
+
+.tarjeta h3 {
+    font-size: 21px;
+    margin: 12px 0;
+}
+
+.tarjeta p {
+    color: #afc0d3;
+    line-height: 1.6;
+    font-size: 14px;
+    min-height: 65px;
+}
+
+.tarjeta button,
+.zona-resultado button {
+    width: 100%;
+    padding: 13px;
+    border-radius: 9px;
+    background: #287fc1;
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    margin-top: 20px;
+    transition: 0.2s;
+}
+
+.tarjeta button:hover:not(:disabled),
+.zona-resultado button:hover {
+    background: #48a0e2;
+}
+
+.tarjeta button:disabled {
+    background: #3b5068;
+    color: #b4c0ce;
+    cursor: not-allowed;
+}
+
+.nivel-azul {
+    border-top: 4px solid #59a9e7;
+}
+
+.nivel-verde {
+    border-top: 4px solid #4ec99a;
+}
+
+.nivel-morado {
+    border-top: 4px solid #a28ae6;
+}
+
+.destacada {
+    background: #173b55;
+}
+
+.nota {
+    margin-top: 30px;
+    padding: 18px;
+    background: #112d47;
+    border-radius: 12px;
+    color: #bcd5eb;
+    font-size: 14px;
+}
+
+/* MATERIAS */
+.materia-matematica {
+    border-top: 4px solid #58a9ee;
+}
+
+.materia-lenguaje {
+    border-top: 4px solid #ad8be9;
+}
+
+.materia-ciencias {
+    border-top: 4px solid #51c99b;
+}
+
+.mini-etiqueta {
+    color: #7ebbea;
+    font-size: 10px;
+    letter-spacing: 1px;
+    font-weight: bold;
+}
+
+/* NIVELES */
+.resumen-niveles {
+    margin: 30px 0 22px;
+}
+
+.tarjeta-nivel {
+    position: relative;
+    overflow: hidden;
+}
+
+.numero-nivel {
+    position: absolute;
+    right: 18px;
+    top: 12px;
+    font-size: 48px;
+    font-weight: bold;
+    color: #ffffff10;
+}
+
+.principiante {
+    border-top: 4px solid #50c89a;
+}
+
+.intermedio {
+    border-top: 4px solid #a18ae8;
+}
+
+.avanzado {
+    border-top: 4px solid #efa95a;
+}
+
+.principiante .mini-etiqueta {
+    color: #64d8a9;
+}
+
+.intermedio .mini-etiqueta {
+    color: #b7a2f5;
+}
+
+.avanzado .mini-etiqueta {
+    color: #f4bc73;
+}
+
+.informacion-nivel {
+    margin-top: 15px;
+    color: #91a9c2;
+    font-size: 12px;
+}
+
+/* BOTONES DE NAVEGACION */
+.boton-volver {
+    background: transparent;
+    color: #8dc9f7;
+    padding: 10px 0;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.boton-volver:hover {
+    color: white;
+}
+
+.boton-salir {
+    color: #ffb1b1;
+    background: #512b3a;
+    padding: 9px 14px;
+    border-radius: 8px;
+}
+
+/* ZONA DEL JUEGO */
+.zona-juego {
+    max-width: 720px;
+    margin: 35px auto;
+}
+
+.encabezado-juego {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    font-weight: bold;
+}
+
+.progreso-contenedor {
+    margin-bottom: 22px;
+}
+
+.progreso-texto {
+    display: flex;
+    justify-content: space-between;
+    color: #aec5dc;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.barra-progreso {
+    height: 10px;
+    background: #203650;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.barra-relleno {
+    width: 0;
+    height: 100%;
+    background: linear-gradient(90deg, #40bd9a, #65d9ad);
+    border-radius: 20px;
+    transition: width 0.3s;
+}
+
+.pregunta-tarjeta {
+    background: #122a46;
+    border: 1px solid #29415e;
+    padding: 35px;
+    border-radius: 20px;
+    text-align: center;
+}
+
+.pregunta-tarjeta h2 {
+    margin: 18px 0 30px;
+    font-size: 29px;
+}
+
+.opciones {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 13px;
+}
+
+.opcion {
+    padding: 17px;
+    border: 1px solid #3a5877;
+    border-radius: 10px;
+    background: #193957;
+    color: white;
+    font-size: 19px;
+    transition: 0.2s;
+}
+
+.opcion:hover:not(:disabled) {
+    border-color: #65b7f4;
+    background: #22517b;
+}
+
+.opcion.correcta {
+    background: #176344;
+    border-color: #4ed99b;
+}
+
+.opcion.incorrecta {
+    background: #713846;
+    border-color: #ff8797;
+}
+
+.opcion:disabled {
+    cursor: default;
+}
+
+.retroalimentacion {
+    margin: 22px 0 5px;
+    font-weight: bold;
+    line-height: 1.6;
+    min-height: 25px;
+}
+
+.boton-siguiente {
+    background: #2788c9;
+    color: white;
+    padding: 13px 25px;
+    border-radius: 9px;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* RESULTADOS */
+.zona-resultado {
+    max-width: 550px;
+    margin: 40px auto;
+    padding: 35px;
+    text-align: center;
+    background: #122a46;
+    border: 1px solid #31516d;
+    border-radius: 20px;
+}
+
+.resultado-icono {
+    font-size: 65px;
+    margin-bottom: 15px;
+}
+
+.zona-resultado h2 {
+    margin: 15px 0;
+}
+
+.zona-resultado p {
+    color: #bdcee0;
+    line-height: 1.6;
+}
+
+.puntuacion {
+    margin: 25px auto;
+    padding: 20px;
+    background: #1b3e5d;
+    border-radius: 15px;
+}
+
+.puntuacion span {
+    display: block;
+    font-size: 42px;
+    color: #72dcae;
+    font-weight: bold;
+}
+
+.puntuacion small {
+    color: #c0d1e1;
+}
+
+.boton-secundario {
+    background: #344e69 !important;
+}
+
+/* PIE DE PAGINA */
+footer {
+    background: #0d2038;
+    border-top: 1px solid #253b55;
+    padding: 25px;
+    text-align: center;
+    color: #9eb3c9;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* ADAPTACION A CELULARES */
+@media (max-width: 750px) {
+    .tarjetas {
+        grid-template-columns: 1fr;
+    }
+
+    .tarjeta p {
+        min-height: auto;
+    }
+
+    .bienvenida {
+        padding: 30px 22px;
+    }
+
+    .barra-superior {
+        padding: 17px 5%;
+    }
+
+    .pregunta-tarjeta {
+        padding: 24px 16px;
+    }
+}
+
+@media (max-width: 400px) {
+    .opciones {
+        grid-template-columns: 1fr;
+    }
+
+    .etiqueta-offline {
+        font-size: 9px;
+    }
+}

@@ -1,0 +1,228 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BiblioSocial | Aprende jugando</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+    <header class="barra-superior">
+        <div class="logo">
+            <span class="logo-icono">📚</span>
+            <span>BIBLIO<span class="azul">SOCIAL</span></span>
+        </div>
+        <span class="etiqueta-offline">● MODO EDUCATIVO</span>
+    </header>
+
+    <main>
+
+        <!-- PANTALLA 1: INICIO -->
+        <section id="pantalla-inicio" class="pantalla activa">
+
+            <div class="bienvenida">
+                <span class="etiqueta">APRENDE A TU RITMO</span>
+                <h1>¡Bienvenido a <span>BiblioSocial!</span></h1>
+                <p>Descubre, aprende y diviértete mientras desarrollas tus conocimientos.</p>
+            </div>
+
+            <h2>Selecciona tu nivel educativo</h2>
+            <p class="subtitulo">Elige una opción para comenzar tu aprendizaje.</p>
+
+            <div class="tarjetas">
+
+                <article class="tarjeta nivel-azul">
+                    <div class="icono">🎨</div>
+                    <h3>Inicial</h3>
+                    <p>Aprende con juegos, colores y actividades.</p>
+                    <button disabled>Próximamente</button>
+                </article>
+
+                <article class="tarjeta nivel-verde destacada">
+                    <div class="icono">📚</div>
+                    <h3>Primaria</h3>
+                    <p>Refuerza tus conocimientos con actividades interactivas.</p>
+                    <button onclick="mostrarPantalla('pantalla-materias')">
+                        Comenzar <span>→</span>
+                    </button>
+                </article>
+
+                <article class="tarjeta nivel-morado">
+                    <div class="icono">🎓</div>
+                    <h3>Secundaria</h3>
+                    <p>Desarrolla tus habilidades y aprende más.</p>
+                    <button disabled>Próximamente</button>
+                </article>
+
+            </div>
+
+            <div class="nota">
+                💡 Aprende a tu propio ritmo. ¡Cada actividad es una nueva oportunidad!
+            </div>
+
+        </section>
+
+
+        <!-- PANTALLA 2: MATERIAS -->
+        <section id="pantalla-materias" class="pantalla">
+
+            <button class="boton-volver" onclick="mostrarPantalla('pantalla-inicio')">
+                ← Volver al inicio
+            </button>
+
+            <div class="encabezado-seccion">
+                <span class="etiqueta">NIVEL PRIMARIA</span>
+                <h1>¿Qué deseas aprender?</h1>
+                <p>Selecciona una materia para comenzar.</p>
+            </div>
+
+            <div class="tarjetas materias">
+
+                <article class="tarjeta materia-matematica">
+                    <div class="icono">🔢</div>
+                    <span class="mini-etiqueta">RAZONAMIENTO LÓGICO</span>
+                    <h3>Matemática</h3>
+                    <p>Resuelve operaciones, practica cálculos y supera desafíos.</p>
+                    <button onclick="abrirMatematica()">
+                        Explorar niveles →
+                    </button>
+                </article>
+
+                <article class="tarjeta materia-lenguaje">
+                    <div class="icono">📖</div>
+                    <span class="mini-etiqueta">LECTURA Y ESCRITURA</span>
+                    <h3>Lenguaje</h3>
+                    <p>Descubre palabras, mejora tu lectura y comprensión.</p>
+                    <button disabled>Próximamente</button>
+                </article>
+
+                <article class="tarjeta materia-ciencias">
+                    <div class="icono">🌎</div>
+                    <span class="mini-etiqueta">DESCUBRIMIENTO</span>
+                    <h3>Ciencias</h3>
+                    <p>Explora la naturaleza y conoce el mundo que te rodea.</p>
+                    <button disabled>Próximamente</button>
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- PANTALLA 3: MATEMÁTICA -->
+        <section id="pantalla-matematica" class="pantalla">
+
+            <button class="boton-volver" onclick="mostrarPantalla('pantalla-materias')">
+                ← Volver a materias
+            </button>
+
+            <div class="encabezado-seccion">
+                <span class="etiqueta">NIVEL PRIMARIA</span>
+                <h1>🔢 Mundo de Matemática</h1>
+                <p>Elige un nivel y demuestra lo que sabes.</p>
+            </div>
+
+            <!-- SELECCIÓN DE NIVELES -->
+            <div id="zona-niveles">
+
+                <div class="resumen-niveles">
+                    <h2>Selecciona tu desafío</h2>
+                    <p>Completa los ejercicios y mejora tus habilidades matemáticas.</p>
+                </div>
+
+                <div class="tarjetas niveles">
+
+                    <article class="tarjeta tarjeta-nivel principiante">
+                        <div class="numero-nivel">01</div>
+                        <div class="icono">🌱</div>
+                        <span class="mini-etiqueta">NIVEL 1</span>
+                        <h3>Principiante</h3>
+                        <p>Comienza con sumas y restas sencillas.</p>
+                        <div class="informacion-nivel">5 preguntas · Fácil</div>
+                        <button onclick="iniciarNivel('basico')">Jugar ahora →</button>
+                    </article>
+
+                    <article class="tarjeta tarjeta-nivel intermedio">
+                        <div class="numero-nivel">02</div>
+                        <div class="icono">🧠</div>
+                        <span class="mini-etiqueta">NIVEL 2</span>
+                        <h3>Intermedio</h3>
+                        <p>Practica multiplicaciones y divisiones.</p>
+                        <div class="informacion-nivel">5 preguntas · Medio</div>
+                        <button onclick="iniciarNivel('intermedio')">Jugar ahora →</button>
+                    </article>
+
+                    <article class="tarjeta tarjeta-nivel avanzado">
+                        <div class="numero-nivel">03</div>
+                        <div class="icono">🏆</div>
+                        <span class="mini-etiqueta">NIVEL 3</span>
+                        <h3>Avanzado</h3>
+                        <p>Supera operaciones y problemas matemáticos.</p>
+                        <div class="informacion-nivel">5 preguntas · Difícil</div>
+                        <button onclick="iniciarNivel('avanzado')">Jugar ahora →</button>
+                    </article>
+
+                </div>
+
+            </div>
+
+            <!-- ZONA DE PREGUNTAS -->
+            <div id="zona-juego" class="zona-juego" hidden>
+
+                <div class="encabezado-juego">
+                    <span id="nombre-nivel">Nivel Principiante</span>
+                    <button class="boton-salir" onclick="volverNiveles()">✕ Salir</button>
+                </div>
+
+                <div class="progreso-contenedor">
+                    <div class="progreso-texto">
+                        <span id="numero-pregunta">Pregunta 1 de 5</span>
+                        <span id="porcentaje">20%</span>
+                    </div>
+                    <div class="barra-progreso">
+                        <div id="barra" class="barra-relleno"></div>
+                    </div>
+                </div>
+
+                <div class="pregunta-tarjeta">
+                    <span class="etiqueta">RESUELVE EL EJERCICIO</span>
+                    <h2 id="texto-pregunta">¿Cuánto es 5 + 3?</h2>
+                    <div id="opciones" class="opciones"></div>
+                    <div id="retroalimentacion" class="retroalimentacion" aria-live="polite"></div>
+                    <button id="boton-siguiente" class="boton-siguiente" onclick="siguientePregunta()" hidden>
+                        Siguiente pregunta →
+                    </button>
+                </div>
+
+            </div>
+
+            <!-- RESULTADO FINAL -->
+            <div id="zona-resultado" class="zona-resultado" hidden>
+                <div class="resultado-icono">🏆</div>
+                <span class="etiqueta">ACTIVIDAD COMPLETADA</span>
+                <h2>¡Muy buen trabajo!</h2>
+                <p id="texto-resultado">Has terminado el nivel.</p>
+                <div class="puntuacion">
+                    <span id="puntos">0/5</span>
+                    <small>Respuestas correctas</small>
+                </div>
+                <p id="mensaje-final"></p>
+                <button onclick="repetirNivel()">Volver a jugar</button>
+                <button class="boton-secundario" onclick="volverNiveles()">Elegir otro nivel</button>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>📚 BiblioSocial | Educación para todos</p>
+        <span>Aprender es una aventura que nunca termina.</span>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
